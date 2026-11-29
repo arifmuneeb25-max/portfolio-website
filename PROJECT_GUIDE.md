@@ -405,8 +405,8 @@ Throw Everything at It (s2u_Iw9g_a0), Everything Waits for 11.11
 (8bfadufmMYo), Before the First Step (2MDqA--HfGw).
 9:16, first row: A Meta Ad (52Dcns0JX9k, OpenArt AI), A Launch Hype Reel
 (xJFqm9V3RcY, UK brand website), An Outdoor Pillows Ad (2c0kI6zEkhg, Utopia
-Brands). Second row: Sorted Before the Kettle Boils (BfaJzmyYOHw), The Sheet That
-Actually Fits (JRavp3hUfTM), Her Routine, Restocked (hDJfkR8eR2s).
+Brands). Second row: The Sheet That Actually Fits (JRavp3hUfTM), Her Routine,
+Restocked (hDJfkR8eR2s).
 
 ### Work, Short Stories (category `story`)
 16:9: Winners Lose More (_P1JNmNTNK0), Even the Miseries Are Beautiful
@@ -422,8 +422,9 @@ Again, Made to Move, Made for the Loop.
 Short Stories 16:9: Karachi in June, The Beautiful Game, On Paper.
 
 ### Parked (`parkedVideos`, not shown)
-Warm Enough to Stay In, Fluff It Back to Life, Threads Worth Wearing, Small
-Hands, Sorted, Every Kitchen Has One, Sink Right In.
+Sorted Before the Kettle Boils (Motoreasy, parked 29 November 2026), Warm Enough
+to Stay In, Fluff It Back to Life, Threads Worth Wearing, Small Hands, Sorted,
+Every Kitchen Has One, Sink Right In.
 
 ---
 
@@ -470,3 +471,4 @@ Hands, Sorted, Every Kitchen Has One, Sink Right In.
 | #23 | Selected Work grows to four 16:9 films (bathrobe lead + a row of three); Worth Holding On To moves from Commercials into it as "A Quilted Pillow Ad"; the pink-set film is renamed "A Quilted Cushion Ad" |
 | #24 | Home's "View all work" opens /work#commercials; Work scrolls to a #section on arrival |
 | #25 | Back button closes the video or gallery player instead of leaving the site |
+| #26 | Motoreasy reel (Sorted Before the Kettle Boils) parked |
