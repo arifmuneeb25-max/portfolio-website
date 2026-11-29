@@ -263,14 +263,6 @@ export const mainWorkVideos: VideoItem[] = [
     category: 'commercial',
   },
   {
-    videoId: 'BfaJzmyYOHw',
-    title: 'Sorted Before the Kettle Boils',
-    note: 'Motoreasy, Brand Film',
-    ratio: '9/16',
-    thumbnail: '/thumbs/motoreasy-9x16.jpg',
-    category: 'commercial',
-  },
-  {
     videoId: 'JRavp3hUfTM',
     title: 'The Sheet That Actually Fits',
     note: 'Utopia Brands, Deep Pocket Sheet, UGC',
@@ -445,6 +437,14 @@ export const videos = mainWorkVideos
  * decided. Nothing renders this list.
  */
 export const parkedVideos: VideoItem[] = [
+  {
+    videoId: 'BfaJzmyYOHw',
+    title: 'Sorted Before the Kettle Boils',
+    note: 'Motoreasy, Brand Film',
+    ratio: '9/16',
+    thumbnail: '/thumbs/motoreasy-9x16.jpg',
+    category: 'commercial',
+  },
   {
     videoId: 'i7nwOhjaBIs',
     title: 'Warm Enough to Stay In',
