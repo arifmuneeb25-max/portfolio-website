@@ -403,11 +403,14 @@ Throw Everything at It (s2u_Iw9g_a0), Everything Waits for 11.11
 (V17p-69EF04), Where the Long Day Ends (0RMtduDUdOE), The Last Listing You Open
 (DEpcdM3Divc), What Your Pillow Has Seen (0emVRApaPLo), Pizza in Bed, No Regrets
 (8bfadufmMYo), Before the First Step (2MDqA--HfGw).
-9:16, first row: A Meta Ad (52Dcns0JX9k, OpenArt AI), A Launch Hype Reel
+9:16, in order: A Meta Ad (52Dcns0JX9k, OpenArt AI), A Launch Hype Reel
 (xJFqm9V3RcY, UK brand website), An Outdoor Pillows Ad (2c0kI6zEkhg, Utopia
-Brands). Second row: Small, Medium, Sunday (-FHNFFoVS6o, Utopia cast iron
-skillet set UGC, in the Motoreasy reel's old spot), The Sheet That Actually Fits
-(JRavp3hUfTM), Her Routine, Restocked (hDJfkR8eR2s).
+Brands), then Christmas Starts at Bedtime (Wey3SNyUJJw, Utopia bed pillow),
+The Cat Claimed It First (0nPElLxSHHk, Utopia gingham comforter), Out of the
+Shower, Into the Warm (1jk_R8VqpVE, Utopia plush fleece bathrobe), The Sheet That
+Actually Fits (JRavp3hUfTM), Her Routine, Restocked (hDJfkR8eR2s). Eight reels,
+so 4 across on desktop (two rows of four). The three Utopia TikTok UGC reels sit
+where the skillet reel was.
 
 ### Work, Short Stories (category `story`)
 16:9: Winners Lose More (_P1JNmNTNK0), Even the Miseries Are Beautiful
@@ -423,6 +426,7 @@ Again, Made to Move, Made for the Loop.
 Short Stories 16:9: Karachi in June, The Beautiful Game, On Paper.
 
 ### Parked (`parkedVideos`, not shown)
+Small, Medium, Sunday (Utopia cast iron skillet set, parked 18 December 2026),
 Sorted Before the Kettle Boils (Motoreasy, parked 29 November 2026), Warm Enough
 to Stay In, Fluff It Back to Life, Threads Worth Wearing, Small Hands, Sorted,
 Every Kitchen Has One, Sink Right In.
@@ -474,3 +478,4 @@ Every Kitchen Has One, Sink Right In.
 | #25 | Back button closes the video or gallery player instead of leaving the site |
 | #26 | Motoreasy reel (Sorted Before the Kettle Boils) parked |
 | #27 | Utopia cast iron skillet set UGC reel (Small, Medium, Sunday) takes the Motoreasy reel's spot |
+| #28 | Skillet reel parked; three Utopia TikTok UGC reels (bed pillow, gingham comforter, fleece bathrobe) take its spot |

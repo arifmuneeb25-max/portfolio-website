@@ -263,11 +263,27 @@ export const mainWorkVideos: VideoItem[] = [
     category: 'commercial',
   },
   {
-    videoId: '-FHNFFoVS6o',
-    title: 'Small, Medium, Sunday',
-    note: 'Utopia Brands, Cast Iron Skillet Set, UGC Ad',
+    videoId: 'Wey3SNyUJJw',
+    title: 'Christmas Starts at Bedtime',
+    note: 'Utopia Brands, Bed Pillow, TikTok UGC Ad',
     ratio: '9/16',
-    thumbnail: '/thumbs/utopia-cast-iron-skillets.jpg',
+    thumbnail: '/thumbs/utopia-christmas-pillow.jpg',
+    category: 'commercial',
+  },
+  {
+    videoId: '0nPElLxSHHk',
+    title: 'The Cat Claimed It First',
+    note: 'Utopia Brands, Gingham Comforter, TikTok UGC Ad',
+    ratio: '9/16',
+    thumbnail: '/thumbs/utopia-gingham-comforter.jpg',
+    category: 'commercial',
+  },
+  {
+    videoId: '1jk_R8VqpVE',
+    title: 'Out of the Shower, Into the Warm',
+    note: 'Utopia Brands, Plush Fleece Bathrobe, TikTok UGC Ad',
+    ratio: '9/16',
+    thumbnail: '/thumbs/utopia-fleece-bathrobe.jpg',
     category: 'commercial',
   },
   {
@@ -445,6 +461,14 @@ export const videos = mainWorkVideos
  * decided. Nothing renders this list.
  */
 export const parkedVideos: VideoItem[] = [
+  {
+    videoId: '-FHNFFoVS6o',
+    title: 'Small, Medium, Sunday',
+    note: 'Utopia Brands, Cast Iron Skillet Set, UGC Ad',
+    ratio: '9/16',
+    thumbnail: '/thumbs/utopia-cast-iron-skillets.jpg',
+    category: 'commercial',
+  },
   {
     videoId: 'BfaJzmyYOHw',
     title: 'Sorted Before the Kettle Boils',
