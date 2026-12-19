@@ -16,18 +16,31 @@ export type VideoItem = {
  * `category` decides which section it appears in; order inside a section
  * follows the order of the list below.
  */
-export const workSections: { key: VideoCategory; slug: string; label: string; line: string }[] = [
+export const workSections: {
+  key: VideoCategory
+  slug: string
+  label: string
+  line: string
+  /**
+   * 'slider': all of the section's 9:16 reels (main list, then extras) sit in
+   * one "Reels" slider, which keeps the page short. 'grid': the reels sit in
+   * the reel grid and any extras get their own "More reels" slider.
+   */
+  reels: 'slider' | 'grid'
+}[] = [
   {
     key: 'commercial',
     slug: 'commercials',
     label: 'Commercials',
     line: 'Brand films and ads, for clients and on spec.',
+    reels: 'slider',
   },
   {
     key: 'story',
     slug: 'short-stories',
     label: 'Short Stories',
     line: 'Stories I wrote and directed because I wanted to see them exist.',
+    reels: 'grid',
   },
 ]
 

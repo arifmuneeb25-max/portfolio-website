@@ -234,10 +234,17 @@ never share a row:
 - **Wide (16:9) extras**: a slider right after the section's 16:9 grid, labelled
   "MORE COMMERCIALS · 03" / "MORE SHORT STORIES · 02" (id `more-<slug>`, tile
   height clamp 210px to 300px).
-- **Vertical (9:16) extras**: a "MORE REELS · 04" slider right after the reels
-  (id `more-<slug>-reels`, taller tiles, clamp 300px to 420px, to match the reel
-  grid).
-- `WorkVideoGrid` places them through its `afterWide` / `afterTall` slots.
+- **Reels**: each section in `workSections` has a `reels` setting.
+  - `reels: 'slider'` (Commercials): **every** 9:16 reel of the section, the
+    main list first and then the extras, sits in one **"REELS · 12"** slider (id
+    `<slug>-reels`) after the "More" slider. There is no reel grid, which keeps
+    the page short.
+  - `reels: 'grid'` (Short Stories): reels stay in the reel grid; any vertical
+    extras get a "MORE REELS" slider (id `more-<slug>-reels`) after it.
+  - Reel slider tiles are taller (clamp 260px to 380px), sized so the next reel
+    always peeks in (about 90px on tablet and desktop, 24px to 54px on phones).
+- `WorkVideoGrid` places them through its `afterWide` / `afterTall` / `afterAll`
+  slots.
 - Phones: the row runs to the screen edge and the next film peeks in; swipe.
 - From 640px: previous / next arrow buttons (disabled at either end). From
   768px the row is clipped at the content column, in line with the grid above.
@@ -383,7 +390,8 @@ deleted for good.
 **Move a video into a section's "More" slider**: cut its entry from
 `mainWorkVideos` and paste it into `secondWorkVideos`. Its `category` decides
 the section and its `ratio` decides the slider (16:9 into "More commercials" /
-"More short stories", 9:16 into "More reels"); list order is slider order.
+"More short stories"; 9:16 into the end of Commercials' "Reels" slider, or into
+"More reels" for a section with `reels: 'grid'`); list order is slider order.
 
 **Remove but keep for later (park)**: move the entry into `parkedVideos`.
 **Bring back**: move it from `parkedVideos` into the list you want.
@@ -422,13 +430,13 @@ Throw Everything at It (s2u_Iw9g_a0), Everything Waits for 11.11
 (V17p-69EF04), Where the Long Day Ends (0RMtduDUdOE), The Last Listing You Open
 (DEpcdM3Divc), What Your Pillow Has Seen (0emVRApaPLo), Pizza in Bed, No Regrets
 (8bfadufmMYo), Before the First Step (2MDqA--HfGw).
-9:16, in order: A Meta Ad (52Dcns0JX9k, OpenArt AI), A Launch Hype Reel
+9:16, all in the one "Reels" slider, in order: A Meta Ad (52Dcns0JX9k, OpenArt AI), A Launch Hype Reel
 (xJFqm9V3RcY, UK brand website), An Outdoor Pillows Ad (2c0kI6zEkhg, Utopia
 Brands), then Christmas Starts at Bedtime (Wey3SNyUJJw, Utopia bed pillow),
 The Cat Claimed It First (0nPElLxSHHk, Utopia gingham comforter), Out of the
 Shower, Into the Warm (1jk_R8VqpVE, Utopia plush fleece bathrobe), The Sheet That
-Actually Fits (JRavp3hUfTM), Her Routine, Restocked (hDJfkR8eR2s). Eight reels,
-so 4 across on desktop (two rows of four). The three Utopia TikTok UGC reels sit
+Actually Fits (JRavp3hUfTM), Her Routine, Restocked (hDJfkR8eR2s), then the four
+extras from `secondWorkVideos` (below). The three Utopia TikTok UGC reels sit
 where the skillet reel was.
 
 ### Work, Short Stories (category `story`)
@@ -441,8 +449,8 @@ ChatGPT About You (I_5153StFJY), Caught in 4K (76lDopB_nqE).
 More commercials (16:9): A Reason to Fly Home (vGgxMBdk0Dg), Something in the
 Water (Vy3EzZwrGD4, eyeliner Halloween spec), She Was There for All of It
 (LrDN9PQKIEk, Mother's Day).
-More reels (Commercials, 9:16): Spills Meet Their Match, Never Getting Up Again,
-Made to Move, Made for the Loop.
+Extra Commercials reels (9:16, shown at the end of the "Reels" slider): Spills
+Meet Their Match, Never Getting Up Again, Made to Move, Made for the Loop.
 More short stories: Karachi in June, The Beautiful Game, On Paper.
 
 ### Parked (`parkedVideos`, not shown)
@@ -499,3 +507,4 @@ Every Kitchen Has One, Sink Right In.
 | #28 | Skillet reel parked; three Utopia TikTok UGC reels (bed pillow, gingham comforter, fleece bathrobe) take its spot |
 | #29 | One Work page: the See More page is replaced by a "More" slider at the end of Commercials and Short Stories; /work/more forwards to /work; section jumps re-run after fonts load |
 | #30 | "More" sliders split by shape: wide extras after the 16:9 grid, a "More reels" slider after the reels |
+| #31 | Commercials reels move into one "Reels" slider (main reels then extras) to shorten the page; `reels` setting per section |
