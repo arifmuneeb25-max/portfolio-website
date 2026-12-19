@@ -28,6 +28,7 @@ export default function WorkVideoGrid({
   wideLayout = 'pairs',
   afterWide,
   afterTall,
+  afterAll,
 }: {
   items: VideoItem[]
   renderTile: (item: VideoItem, index: number) => ReactNode
@@ -41,6 +42,8 @@ export default function WorkVideoGrid({
   afterWide?: ReactNode
   /** Rendered right after the 9:16 reels (e.g. the section's "More reels" slider). */
   afterTall?: ReactNode
+  /** Rendered at the very end, even when there are no reels (e.g. a "Reels" slider). */
+  afterAll?: ReactNode
 }) {
   const wide = items.filter((v) => !isVertical(v))
   const tall = items.filter(isVertical)
@@ -91,6 +94,7 @@ export default function WorkVideoGrid({
         </div>
       )}
       {afterTall}
+      {afterAll}
     </div>
   )
 }

@@ -302,8 +302,10 @@ export default function Work() {
                     count={list.length}
                     upNext
                   />
-                  {/* Extra films for this section live in "More" sliders, split by
-                      shape: wide films under the 16:9 grid, reels under the reels. */}
+                  {/* Extra films live in "More" sliders, split by shape: wide films
+                      under the 16:9 grid. Reels: with reels: 'slider' every reel of the
+                      section (main, then extras) goes in one "Reels" slider; with
+                      'grid' they stay in the reel grid and extras get "More reels". */}
                   {(() => {
                     const extra = secondWorkVideos.filter((v) => v.category === section.key)
                     const isReel = (v: VideoItem) => {
@@ -312,12 +314,16 @@ export default function Work() {
                     }
                     const extraWide = extra.filter((v) => !isReel(v))
                     const extraReels = extra.filter(isReel)
+                    const reelSlider = section.reels === 'slider'
+                    const sliderReels = reelSlider
+                      ? [...list.filter(isReel), ...extraReels]
+                      : extraReels
                     const tile = (item: VideoItem, i: number) => (
                       <Tile item={item} type="video" index={i} onOpen={setLightbox} />
                     )
                     return (
                       <WorkVideoGrid
-                        items={list}
+                        items={reelSlider ? list.filter((v) => !isReel(v)) : list}
                         renderTile={tile}
                         afterWide={
                           extraWide.length > 0 && (
@@ -330,13 +336,26 @@ export default function Work() {
                           )
                         }
                         afterTall={
-                          extraReels.length > 0 && (
+                          !reelSlider &&
+                          sliderReels.length > 0 && (
                             <WorkMoreSlider
                               id={`more-${section.slug}-reels`}
                               label="More reels"
-                              items={extraReels}
+                              items={sliderReels}
                               renderTile={tile}
-                              tileHeight="clamp(300px, 34vw, 420px)"
+                              tileHeight="clamp(260px, 30vw, 380px)"
+                            />
+                          )
+                        }
+                        afterAll={
+                          reelSlider &&
+                          sliderReels.length > 0 && (
+                            <WorkMoreSlider
+                              id={`${section.slug}-reels`}
+                              label="Reels"
+                              items={sliderReels}
+                              renderTile={tile}
+                              tileHeight="clamp(260px, 30vw, 380px)"
                             />
                           )
                         }
