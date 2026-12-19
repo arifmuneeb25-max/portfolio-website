@@ -26,6 +26,8 @@ export default function WorkVideoGrid({
   items,
   renderTile,
   wideLayout = 'pairs',
+  afterWide,
+  afterTall,
 }: {
   items: VideoItem[]
   renderTile: (item: VideoItem, index: number) => ReactNode
@@ -35,6 +37,10 @@ export default function WorkVideoGrid({
    * a swipeable row on phones). Used by Selected Work.
    */
   wideLayout?: 'pairs' | 'leadRow'
+  /** Rendered right after the 16:9 films (e.g. the section's 16:9 "More" slider). */
+  afterWide?: ReactNode
+  /** Rendered right after the 9:16 reels (e.g. the section's "More reels" slider). */
+  afterTall?: ReactNode
 }) {
   const wide = items.filter((v) => !isVertical(v))
   const tall = items.filter(isVertical)
@@ -73,6 +79,7 @@ export default function WorkVideoGrid({
           ))}
         </div>
       )}
+      {afterWide}
 
       {tall.length > 0 && (
         <div className="-mx-2 flex snap-x snap-mandatory overflow-x-auto [scrollbar-width:none] sm:-mx-3 sm:flex-wrap sm:justify-center sm:overflow-visible [&::-webkit-scrollbar]:hidden">
@@ -83,6 +90,7 @@ export default function WorkVideoGrid({
           ))}
         </div>
       )}
+      {afterTall}
     </div>
   )
 }
