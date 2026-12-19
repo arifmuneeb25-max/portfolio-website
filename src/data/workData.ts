@@ -377,7 +377,9 @@ export const mainWorkVideos: VideoItem[] = [
 ]
 
 /**
- * Beyond the Reel video collection — 6 videos for /work/more (Page 2).
+ * More films: shown in the "More" slider at the end of each Work section
+ * (Commercials or Short Stories, by category). This used to be a separate
+ * /work/more page.
  */
 export const secondWorkVideos: VideoItem[] = [
   {

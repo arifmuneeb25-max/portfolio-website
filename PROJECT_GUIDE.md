@@ -80,7 +80,7 @@ src/
     about.ts                About page acts, method stages, trusted-by
     nav.ts                  nav links (Home, Work, Services, About, Contact)
   pages/                    one file per route
-    Home.tsx  Work.tsx  MoreWork.tsx  Services.tsx  About.tsx  Contact.tsx  ComingSoon.tsx
+    Home.tsx  Work.tsx  Services.tsx  About.tsx  Contact.tsx  ComingSoon.tsx
   sections/                 Home page sections (Hero, Thesis, FeaturedWork, Director, ClosingCTA)
   components/               shared pieces (Nav, Footer, Lightbox, WorkVideoGrid, ...)
 ```
@@ -116,7 +116,7 @@ changes happen in `src/components/`, `src/pages/` and `src/sections/`.
 |---|---|---|
 | `/` | `pages/Home.tsx` | Hero video, Thesis statement, Selected Work (4 films), Director, closing CTA, Footer |
 | `/work` | `pages/Work.tsx` | Main portfolio: Video tab (Selected Work, Commercials, Short Stories) and Images tab |
-| `/work/more` | `pages/MoreWork.tsx` | "Beyond the Reel": more Commercials and Short Stories, same layout |
+| `/work/more` | `App.tsx` (`MoreWorkRedirect`) | Old "See more" page, now removed. Forwards to `/work#commercials` or `/work#short-stories` so old shared links still land |
 | `/services` | `pages/Services.tsx` | 7 services from `data/services.ts`, editorial alternating layout |
 | `/about` | `pages/About.tsx` | Banner, five "acts" story, The Method stepper, Trusted By |
 | `/contact` | `pages/Contact.tsx` | Contact details + form (Web3Forms) |
@@ -183,15 +183,16 @@ type VideoItem = {
 ```
 
 Lists:
-- `mainWorkVideos`: everything on `/work`
-- `secondWorkVideos`: everything on `/work/more`
+- `mainWorkVideos`: the main grid of each section on `/work`
+- `secondWorkVideos`: the extra films in each section's **"More" slider** (see
+  8.3). This used to be a separate `/work/more` page that visitors rarely opened.
 - `parkedVideos`: removed from the site but kept for later. Nothing renders it.
 - `workSections`: the two sections in order, with label, line and URL slug:
   - `commercial` → "Commercials", slug `commercials`
   - `story` → "Short Stories", slug `short-stories` (deliberately not "AI Short
     Stories": the positioning is story first, AI is the camera)
 - `sharedImages` (+ `posterImages`, `fominSlides`, etc.): the Images tab
-  galleries, shown on both Work pages.
+  galleries.
 
 A video's **section** comes from `category`. Its **format** comes from `ratio`.
 Its **position** is its order in the list, read left to right.
@@ -215,25 +216,33 @@ Each section is laid out by `WorkVideoGrid`. Rules, in order:
    16:9 film full width and every other 16:9 film in one row below it (3 across
    from 640px, a swipe row on phones).
 
-Phone tile styling (below 640px, in the `Tile` component in both Work pages):
+Phone tile styling (below 640px, in the `Tile` component in `Work.tsx`):
 smaller play button (36px), 15px titles, 10px notes, so pairs stay readable.
 
-### 8.3 Section headings, "Up next" card and "See more" buttons
+### 8.3 Section headings, "Up next" card and "More" sliders
 
-Section headings come from `components/WorkSectionHeader.tsx` (used by both Work
-pages). The first section on the page gets a plain heading (on `/work` that is
-Selected Work; on `/work/more` it is Commercials). Every later section renders as
+Section headings come from `components/WorkSectionHeader.tsx`. The first section
+on the page (Selected Work) gets a plain heading. Every later section renders as
 an **"Up next" card** (gold "UP NEXT" label, section name, "7 films. <line>",
 gold ↓ circle); tapping it scrolls that section to the top. This replaced a thin
 divider line that made the page look finished after Commercials, so people
 missed Short Stories.
 
-Under each section on `/work` there is a gold-outlined **button** to the same
-section on `/work/more`:
-"See more commercials" → `/work/more#commercials`, "See more short stories" →
-`/work/more#short-stories`. `MoreWork.tsx` reads the `#hash` on arrival and scrolls
-to that section below the nav. A link only shows if `/work/more` has videos in
-that category.
+At the end of Commercials and of Short Stories there is a **"More" slider**
+(`components/WorkMoreSlider.tsx`): a gold "MORE COMMERCIALS · 07" label and one
+sideways row with that section's films from `secondWorkVideos`.
+- All films share one height (clamp 210px to 300px), so a 16:9 film is a wider
+  tile and a 9:16 reel a narrower one in the same row.
+- Phones: the row runs to the screen edge and the next film peeks in; swipe.
+- From 640px: previous / next arrow buttons (disabled at either end). From
+  768px the row is clipped at the content column, in line with the grid above.
+- The slider has an anchor id (`more-commercials`, `more-short-stories`) and only
+  shows when that section has extra films.
+
+This replaced the old "See more" button and `/work/more` page (19 December 2026)
+because almost nobody clicked through to a second page. Old links to
+`/work/more` or `/work/more#short-stories` are forwarded by `MoreWorkRedirect`
+in `App.tsx` to the matching section of `/work`.
 
 ### 8.4 Selected Work section on the Work page
 
@@ -255,7 +264,10 @@ The page label at the top of `/work` reads "Work" (it used to read "Selected
 Work", which clashed with this section).
 
 Where the page starts: Home's "View all work" opens `/work#commercials`, and
-`Work.tsx` scrolls to the `#hash` section on arrival (below the sticky nav), so
+`Work.tsx` scrolls to the `#hash` section on arrival (below the sticky nav). On a
+fresh page load it jumps again once the web fonts have loaded, because the font
+swap changes line heights above the section; without that second jump a deep
+section like `#short-stories` landed under the nav. So
 those visitors start at the "Up next: Commercials" card and can scroll up to
 Selected Work. Every other way in (the Work tab, a shared link) has no hash and
 starts at the top.
@@ -355,16 +367,19 @@ page, then merge to `main`.
 1. Find the format: open `https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=<ID>&format=json`
    or check whether `https://i.ytimg.com/vi/<ID>/oar2.jpg` exists (it does for Shorts).
 2. Pick the cover (section 10). Save it to `public/thumbs/` if it is a local file.
-3. Add an entry to `mainWorkVideos` (or `secondWorkVideos` for See More) at the
-   position you want, with `ratio` `'16/9'` or `'9/16'` and the right `category`.
+3. Add an entry to `mainWorkVideos` (or `secondWorkVideos` for the section's
+   "More" slider) at the position you want, with `ratio` `'16/9'` or `'9/16'` and
+   the right `category`.
 4. The grid rules (section 8.2) handle the layout; no layout code changes.
 
 **Replace a video**: replace its entry in place (same position), so everything
 else stays where it is. Move the old entry into `parkedVideos` unless it should be
 deleted for good.
 
-**Move a video to the See More page**: cut its entry from `mainWorkVideos` and
-paste it into `secondWorkVideos`.
+**Move a video into a section's "More" slider**: cut its entry from
+`mainWorkVideos` and paste it into `secondWorkVideos` (its `category` decides
+whether it lands in the Commercials or the Short Stories slider; list order is
+slider order).
 
 **Remove but keep for later (park)**: move the entry into `parkedVideos`.
 **Bring back**: move it from `parkedVideos` into the list you want.
@@ -418,12 +433,12 @@ where the skillet reel was.
 Take It Personally (crj1sgEz2AI). 9:16: A Carnival Film (KLBiubarXFY), I Asked
 ChatGPT About You (I_5153StFJY), Caught in 4K (76lDopB_nqE).
 
-### See More (`secondWorkVideos`)
-Commercials 16:9: A Reason to Fly Home (vGgxMBdk0Dg, lead), Something in the
-Water (Vy3EzZwrGD4, eyeliner Halloween spec), She Was There for All of It
-(LrDN9PQKIEk, Mother's Day). 9:16: Spills Meet Their Match, Never Getting Up
-Again, Made to Move, Made for the Loop.
-Short Stories 16:9: Karachi in June, The Beautiful Game, On Paper.
+### "More" sliders (`secondWorkVideos`)
+More commercials, in slider order: A Reason to Fly Home (vGgxMBdk0Dg), Spills
+Meet Their Match, Never Getting Up Again, Made to Move, Made for the Loop,
+Something in the Water (Vy3EzZwrGD4, eyeliner Halloween spec), She Was There
+for All of It (LrDN9PQKIEk, Mother's Day).
+More short stories: Karachi in June, The Beautiful Game, On Paper.
 
 ### Parked (`parkedVideos`, not shown)
 Small, Medium, Sunday (Utopia cast iron skillet set, parked 18 December 2026),
@@ -444,8 +459,6 @@ Every Kitchen Has One, Sink Right In.
   `lumiere-thumb.jpg` (used by The Sheet That Actually Fits).
 - `vite.config.js` / `vite.config.d.ts` duplicate `vite.config.ts`; build cache
   files `tsconfig*.tsbuildinfo` are committed.
-- `Work.tsx` and `MoreWork.tsx` duplicate the `Tile` component; a shared
-  component would avoid editing both.
 - The video Lightbox uses one fixed frame for every format; vertical videos sit
   inside black bars. A format-aware player with next/previous was proposed.
 - `/work/:slug` project pages do not exist yet (placeholder route only).
@@ -479,3 +492,4 @@ Every Kitchen Has One, Sink Right In.
 | #26 | Motoreasy reel (Sorted Before the Kettle Boils) parked |
 | #27 | Utopia cast iron skillet set UGC reel (Small, Medium, Sunday) takes the Motoreasy reel's spot |
 | #28 | Skillet reel parked; three Utopia TikTok UGC reels (bed pillow, gingham comforter, fleece bathrobe) take its spot |
+| #29 | One Work page: the See More page is replaced by a "More" slider at the end of Commercials and Short Stories; /work/more forwards to /work; section jumps re-run after fonts load |

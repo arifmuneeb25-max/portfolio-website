@@ -1,8 +1,9 @@
 import { useCallback, useEffect, useRef, useState, type CSSProperties } from 'react'
-import { Link, useLocation } from 'react-router-dom'
+import { useLocation } from 'react-router-dom'
 import Footer from '../components/Footer'
 import WorkVideoGrid from '../components/WorkVideoGrid'
 import WorkSectionHeader from '../components/WorkSectionHeader'
+import WorkMoreSlider from '../components/WorkMoreSlider'
 import Lightbox, { videoThumb, thumbFallback, type LightboxTarget } from '../components/Lightbox'
 import { featuredWork } from '../data/featuredWork'
 import { mainWorkVideos, secondWorkVideos, sharedImages, workSections, type VideoItem, type ImageItem } from '../data/workData'
@@ -210,8 +211,18 @@ export default function Work() {
     if (!hash) return
     const el = document.getElementById(decodeURIComponent(hash.slice(1)))
     if (!el) return
-    const id = requestAnimationFrame(() => el.scrollIntoView({ block: 'start' }))
-    return () => cancelAnimationFrame(id)
+    const jump = () => el.scrollIntoView({ block: 'start' })
+    const id = requestAnimationFrame(jump)
+    // On a fresh page load the web fonts arrive after this first jump and
+    // change line heights above the section, so jump again once they are in.
+    let cancelled = false
+    document.fonts?.ready.then(() => {
+      if (!cancelled) jump()
+    })
+    return () => {
+      cancelled = true
+      cancelAnimationFrame(id)
+    }
   }, [hash])
 
   const closeLightbox = useCallback(() => setLightbox(null), [])
@@ -298,23 +309,20 @@ export default function Work() {
                     )}
                   />
 
-                  {/* See more: opens /work/more straight at this same section. */}
-                  {secondWorkVideos.some((v) => v.category === section.key) && (
-                    <div className="mt-2 flex justify-center">
-                      <Link
-                        to={`/work/more#${section.slug}`}
-                        className="group inline-flex h-12 items-center gap-2.5 rounded-full border border-gold/70 bg-gold/[0.06] px-6 text-[12px] uppercase tracking-[0.16em] text-heading transition-colors duration-300 hover:bg-gold/15"
-                      >
-                        See more {section.label.toLowerCase()}
-                        <span
-                          aria-hidden="true"
-                          className="text-gold transition-transform duration-[250ms] ease-out group-hover:translate-x-1.5"
-                        >
-                          →
-                        </span>
-                      </Link>
-                    </div>
-                  )}
+                  {/* More: this section's extra films in one sideways slider. */}
+                  {(() => {
+                    const extra = secondWorkVideos.filter((v) => v.category === section.key)
+                    return extra.length > 0 ? (
+                      <WorkMoreSlider
+                        id={`more-${section.slug}`}
+                        label={`More ${section.label.toLowerCase()}`}
+                        items={extra}
+                        renderTile={(item, i) => (
+                          <Tile item={item} type="video" index={i} onOpen={setLightbox} />
+                        )}
+                      />
+                    ) : null
+                  })()}
                 </section>
               )
             })}
