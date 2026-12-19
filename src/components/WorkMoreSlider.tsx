@@ -18,12 +18,15 @@ export default function WorkMoreSlider({
   label,
   items,
   renderTile,
+  tileHeight = TILE_HEIGHT,
 }: {
   /** Anchor id (e.g. "more-commercials"). */
   id: string
   label: string
   items: VideoItem[]
   renderTile: (item: VideoItem, index: number) => ReactNode
+  /** Tile height (CSS length). Reel sliders use a taller one to match the reel grid. */
+  tileHeight?: string
 }) {
   const rowRef = useRef<HTMLDivElement>(null)
   const [atStart, setAtStart] = useState(true)
@@ -93,7 +96,7 @@ export default function WorkMoreSlider({
             <div
               key={v.videoId}
               className="shrink-0 snap-start"
-              style={{ width: `calc(${TILE_HEIGHT} * ${w} / ${h})` } as CSSProperties}
+              style={{ width: `calc(${tileHeight} * ${w} / ${h})` } as CSSProperties}
             >
               {renderTile(v, i)}
             </div>

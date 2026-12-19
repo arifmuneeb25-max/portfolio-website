@@ -228,16 +228,20 @@ gold ↓ circle); tapping it scrolls that section to the top. This replaced a th
 divider line that made the page look finished after Commercials, so people
 missed Short Stories.
 
-At the end of Commercials and of Short Stories there is a **"More" slider**
-(`components/WorkMoreSlider.tsx`): a gold "MORE COMMERCIALS · 07" label and one
-sideways row with that section's films from `secondWorkVideos`.
-- All films share one height (clamp 210px to 300px), so a 16:9 film is a wider
-  tile and a 9:16 reel a narrower one in the same row.
+Each section's extra films (`secondWorkVideos`) sit in **"More" sliders**
+(`components/WorkMoreSlider.tsx`), **split by shape** so wide and vertical films
+never share a row:
+- **Wide (16:9) extras**: a slider right after the section's 16:9 grid, labelled
+  "MORE COMMERCIALS · 03" / "MORE SHORT STORIES · 02" (id `more-<slug>`, tile
+  height clamp 210px to 300px).
+- **Vertical (9:16) extras**: a "MORE REELS · 04" slider right after the reels
+  (id `more-<slug>-reels`, taller tiles, clamp 300px to 420px, to match the reel
+  grid).
+- `WorkVideoGrid` places them through its `afterWide` / `afterTall` slots.
 - Phones: the row runs to the screen edge and the next film peeks in; swipe.
 - From 640px: previous / next arrow buttons (disabled at either end). From
   768px the row is clipped at the content column, in line with the grid above.
-- The slider has an anchor id (`more-commercials`, `more-short-stories`) and only
-  shows when that section has extra films.
+- A slider only shows when that section has extra films of that shape.
 
 This replaced the old "See more" button and `/work/more` page (19 December 2026)
 because almost nobody clicked through to a second page. Old links to
@@ -377,9 +381,9 @@ else stays where it is. Move the old entry into `parkedVideos` unless it should 
 deleted for good.
 
 **Move a video into a section's "More" slider**: cut its entry from
-`mainWorkVideos` and paste it into `secondWorkVideos` (its `category` decides
-whether it lands in the Commercials or the Short Stories slider; list order is
-slider order).
+`mainWorkVideos` and paste it into `secondWorkVideos`. Its `category` decides
+the section and its `ratio` decides the slider (16:9 into "More commercials" /
+"More short stories", 9:16 into "More reels"); list order is slider order.
 
 **Remove but keep for later (park)**: move the entry into `parkedVideos`.
 **Bring back**: move it from `parkedVideos` into the list you want.
@@ -434,10 +438,11 @@ Take It Personally (crj1sgEz2AI). 9:16: A Carnival Film (KLBiubarXFY), I Asked
 ChatGPT About You (I_5153StFJY), Caught in 4K (76lDopB_nqE).
 
 ### "More" sliders (`secondWorkVideos`)
-More commercials, in slider order: A Reason to Fly Home (vGgxMBdk0Dg), Spills
-Meet Their Match, Never Getting Up Again, Made to Move, Made for the Loop,
-Something in the Water (Vy3EzZwrGD4, eyeliner Halloween spec), She Was There
-for All of It (LrDN9PQKIEk, Mother's Day).
+More commercials (16:9): A Reason to Fly Home (vGgxMBdk0Dg), Something in the
+Water (Vy3EzZwrGD4, eyeliner Halloween spec), She Was There for All of It
+(LrDN9PQKIEk, Mother's Day).
+More reels (Commercials, 9:16): Spills Meet Their Match, Never Getting Up Again,
+Made to Move, Made for the Loop.
 More short stories: Karachi in June, The Beautiful Game, On Paper.
 
 ### Parked (`parkedVideos`, not shown)
@@ -493,3 +498,4 @@ Every Kitchen Has One, Sink Right In.
 | #27 | Utopia cast iron skillet set UGC reel (Small, Medium, Sunday) takes the Motoreasy reel's spot |
 | #28 | Skillet reel parked; three Utopia TikTok UGC reels (bed pillow, gingham comforter, fleece bathrobe) take its spot |
 | #29 | One Work page: the See More page is replaced by a "More" slider at the end of Commercials and Short Stories; /work/more forwards to /work; section jumps re-run after fonts load |
+| #30 | "More" sliders split by shape: wide extras after the 16:9 grid, a "More reels" slider after the reels |
