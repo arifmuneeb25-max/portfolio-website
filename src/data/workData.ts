@@ -252,6 +252,22 @@ export const mainWorkVideos: VideoItem[] = [
     category: 'story',
   },
   {
+    videoId: 'CPWcV20fmPk',
+    title: 'The Sofa Only Sleeps One',
+    note: 'Saypets, Orthopedic Dog Bed, Product Ad',
+    ratio: '9/16',
+    thumbnail: '/thumbs/saypets-orthopedic-dog-bed.jpg',
+    category: 'commercial',
+  },
+  {
+    videoId: '2tp0lRnldCg',
+    title: 'The Old Mattress Gets to Stay',
+    note: 'Utopia Brands, 7-Zone Mattress Topper, Product Ad',
+    ratio: '9/16',
+    thumbnail: '/thumbs/utopia-7-zone-mattress-topper.jpg',
+    category: 'commercial',
+  },
+  {
     videoId: '52Dcns0JX9k',
     title: 'A Meta Ad',
     note: 'OpenArt AI, Meta Ad',
@@ -297,14 +313,6 @@ export const mainWorkVideos: VideoItem[] = [
     note: 'Utopia Brands, Plush Fleece Bathrobe, TikTok UGC Ad',
     ratio: '9/16',
     thumbnail: '/thumbs/utopia-fleece-bathrobe.jpg',
-    category: 'commercial',
-  },
-  {
-    videoId: 'JRavp3hUfTM',
-    title: 'The Sheet That Actually Fits',
-    note: 'Utopia Brands, Deep Pocket Sheet, UGC',
-    ratio: '9/16',
-    thumbnail: '/assets/thumbnails/lumiere-thumb.jpg',
     category: 'commercial',
   },
   {
@@ -476,6 +484,14 @@ export const videos = mainWorkVideos
  * decided. Nothing renders this list.
  */
 export const parkedVideos: VideoItem[] = [
+  {
+    videoId: 'JRavp3hUfTM',
+    title: 'The Sheet That Actually Fits',
+    note: 'Utopia Brands, Deep Pocket Sheet, UGC',
+    ratio: '9/16',
+    thumbnail: '/assets/thumbnails/lumiere-thumb.jpg',
+    category: 'commercial',
+  },
   {
     videoId: '-FHNFFoVS6o',
     title: 'Small, Medium, Sunday',

@@ -6,7 +6,7 @@ come up most (adding, replacing and moving videos). It is written so a person or
 an AI coding tool can pick up the project cold and make changes safely.
 
 Live site: https://muneebarifai.com
-Snapshot of content in this guide: 19 December 2026. The data files are always
+Snapshot of content in this guide: 27 December 2026. The data files are always
 the source of truth; update section 13 when you change content.
 
 ---
@@ -236,7 +236,7 @@ never share a row:
   height clamp 210px to 300px).
 - **Reels**: each section in `workSections` has a `reels` setting.
   - `reels: 'slider'` (Commercials): **every** 9:16 reel of the section, the
-    main list first and then the extras, sits in one **"REELS · 12"** slider (id
+    main list first and then the extras, sits in one **"REELS · 13"** slider (id
     `<slug>-reels`) after the "More" slider. There is no reel grid, which keeps
     the page short.
   - `reels: 'grid'` (Short Stories): reels stay in the reel grid; any vertical
@@ -412,7 +412,7 @@ array in `workData.ts`, then an item in `sharedImages` with `gallery`.
 
 ---
 
-## 13. Current content snapshot (19 December 2026)
+## 13. Current content snapshot (27 December 2026)
 
 ### Selected Work (`featuredWork.ts`): Home and the top of Work
 | # | Title | Home label | Work note | YouTube | Cover |
@@ -430,12 +430,13 @@ Throw Everything at It (s2u_Iw9g_a0), Everything Waits for 11.11
 (V17p-69EF04), Where the Long Day Ends (0RMtduDUdOE), The Last Listing You Open
 (DEpcdM3Divc), What Your Pillow Has Seen (0emVRApaPLo), Pizza in Bed, No Regrets
 (8bfadufmMYo), Before the First Step (2MDqA--HfGw).
-9:16, all in the one "Reels" slider, in order: A Meta Ad (52Dcns0JX9k, OpenArt AI), A Launch Hype Reel
+9:16, all in the one "Reels" slider, in order: The Sofa Only Sleeps One
+(CPWcV20fmPk, Saypets orthopedic dog bed), The Old Mattress Gets to Stay
+(2tp0lRnldCg, Utopia 7-zone mattress topper), A Meta Ad (52Dcns0JX9k, OpenArt AI), A Launch Hype Reel
 (xJFqm9V3RcY, UK brand website), An Outdoor Pillows Ad (2c0kI6zEkhg, Utopia
 Brands), then Christmas Starts at Bedtime (Wey3SNyUJJw, Utopia bed pillow),
 The Cat Claimed It First (0nPElLxSHHk, Utopia gingham comforter), Out of the
-Shower, Into the Warm (1jk_R8VqpVE, Utopia plush fleece bathrobe), The Sheet That
-Actually Fits (JRavp3hUfTM), Her Routine, Restocked (hDJfkR8eR2s), then the four
+Shower, Into the Warm (1jk_R8VqpVE, Utopia plush fleece bathrobe), Her Routine, Restocked (hDJfkR8eR2s), then the four
 extras from `secondWorkVideos` (below). The three Utopia TikTok UGC reels sit
 where the skillet reel was.
 
@@ -454,6 +455,7 @@ Meet Their Match, Never Getting Up Again, Made to Move, Made for the Loop.
 More short stories: Karachi in June, The Beautiful Game, On Paper.
 
 ### Parked (`parkedVideos`, not shown)
+The Sheet That Actually Fits (Utopia deep pocket sheet, parked 27 December 2026),
 Small, Medium, Sunday (Utopia cast iron skillet set, parked 18 December 2026),
 Sorted Before the Kettle Boils (Motoreasy, parked 29 November 2026), Warm Enough
 to Stay In, Fluff It Back to Life, Threads Worth Wearing, Small Hands, Sorted,
@@ -469,7 +471,7 @@ Every Kitchen Has One, Sink Right In.
   (duplicate of `services/`), the `.jpg.jpeg` copies, `public/thumbs/motoreasy.jpg`,
   `motoreasy-thumb.jpg`, `motoreasy-thumb.png`, `lumiere.jpg`, `lumiere-thumb.jpg`,
   `carnival.jpg`, and everything in `public/assets/thumbnails/` except
-  `lumiere-thumb.jpg` (used by The Sheet That Actually Fits).
+  `lumiere-thumb.jpg` (used by The Sheet That Actually Fits, now parked).
 - `vite.config.js` / `vite.config.d.ts` duplicate `vite.config.ts`; build cache
   files `tsconfig*.tsbuildinfo` are committed.
 - The video Lightbox uses one fixed frame for every format; vertical videos sit
