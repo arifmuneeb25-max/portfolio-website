@@ -1,0 +1,5 @@
+{
+  "version": 1,
+  "include": ["/*"],
+  "exclude": ["/assets/*", "/thumbs/*", "/hero.mp4", "/favicon.svg", "/og-image.jpg"]
+}
