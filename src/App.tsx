@@ -1,5 +1,6 @@
 import { Routes, Route, Navigate, useLocation } from 'react-router-dom'
 import Nav from './components/Nav'
+import PageHead from './components/PageHead'
 import ScrollToTop from './components/ScrollToTop'
 import Home from './pages/Home'
 import Work from './pages/Work'
@@ -28,6 +29,7 @@ export default function App() {
   return (
     <>
       <ScrollToTop />
+      <PageHead />
       <Nav />
       <Routes>
         <Route path="/" element={<Home />} />
