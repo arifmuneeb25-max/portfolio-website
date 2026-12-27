@@ -6,7 +6,7 @@ come up most (adding, replacing and moving videos). It is written so a person or
 an AI coding tool can pick up the project cold and make changes safely.
 
 Live site: https://muneebarifai.com
-Snapshot of content in this guide: 28 November 2026. The data files are always
+Snapshot of content in this guide: 19 December 2026. The data files are always
 the source of truth; update section 13 when you change content.
 
 ---
@@ -412,7 +412,7 @@ array in `workData.ts`, then an item in `sharedImages` with `gallery`.
 
 ---
 
-## 13. Current content snapshot (28 November 2026)
+## 13. Current content snapshot (19 December 2026)
 
 ### Selected Work (`featuredWork.ts`): Home and the top of Work
 | # | Title | Home label | Work note | YouTube | Cover |
