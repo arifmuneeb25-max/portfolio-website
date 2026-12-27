@@ -67,7 +67,7 @@ npm run preview   # serve the production build locally
 ```
 index.html                  page shell, title, meta description, Google Fonts
 public/
-  hero.mp4                  Home hero background video
+  hero.mp4                  Home hero background video (1080p, compressed to 3 MB; the 12 MB original is in git history)
   og-image.jpg              link preview image (1200x630, a frame from hero.mp4); tags in index.html
   thumbs/                   video cover images we created (see section 10)
   assets/                   images for galleries, services, about, thumbnails
