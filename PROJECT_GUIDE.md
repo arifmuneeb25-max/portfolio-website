@@ -467,8 +467,6 @@ Every Kitchen Has One, Sink Right In.
 
 ## 14. Known issues and backlog
 
-- Services copy (`data/services.ts`) and the browser tab title (`index.html`)
-  still contain em dashes, which break the writing rules.
 - Unused duplicate assets (nothing in `src/` references them): `public/assets/service/`
   (duplicate of `services/`), the `.jpg.jpeg` copies, `public/thumbs/motoreasy.jpg`,
   `motoreasy-thumb.jpg`, `motoreasy-thumb.png`, `lumiere.jpg`, `lumiere-thumb.jpg`,
