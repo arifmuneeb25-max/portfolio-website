@@ -287,6 +287,7 @@ export default function Work() {
             {workSections.map((section) => {
               const list = mainWorkVideos.filter((v) => v.category === section.key)
               if (list.length === 0) return null
+              const extra = secondWorkVideos.filter((v) => v.category === section.key)
               return (
                 <section
                   key={section.key}
@@ -299,7 +300,7 @@ export default function Work() {
                     slug={section.slug}
                     label={section.label}
                     line={section.line}
-                    count={list.length}
+                    count={list.length + extra.length}
                     upNext
                   />
                   {/* Extra films live in "More" sliders, split by shape: wide films
@@ -307,7 +308,6 @@ export default function Work() {
                       section (main, then extras) goes in one "Reels" slider; with
                       'grid' they stay in the reel grid and extras get "More reels". */}
                   {(() => {
-                    const extra = secondWorkVideos.filter((v) => v.category === section.key)
                     const isReel = (v: VideoItem) => {
                       const [w, h] = v.ratio.split('/').map(Number)
                       return h > w

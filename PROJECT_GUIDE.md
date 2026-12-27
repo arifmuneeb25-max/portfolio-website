@@ -68,6 +68,7 @@ npm run preview   # serve the production build locally
 index.html                  page shell, title, meta description, Google Fonts
 public/
   hero.mp4                  Home hero background video
+  og-image.jpg              link preview image (1200x630, a frame from hero.mp4); tags in index.html
   thumbs/                   video cover images we created (see section 10)
   assets/                   images for galleries, services, about, thumbnails
 src/
@@ -223,10 +224,11 @@ smaller play button (36px), 15px titles, 10px notes, so pairs stay readable.
 
 Section headings come from `components/WorkSectionHeader.tsx`. The first section
 on the page (Selected Work) gets a plain heading. Every later section renders as
-an **"Up next" card** (gold "UP NEXT" label, section name, "7 films. <line>",
+an **"Up next" card** (gold "UP NEXT" label, section name, "9 films. <line>",
 gold ↓ circle); tapping it scrolls that section to the top. This replaced a thin
 divider line that made the page look finished after Commercials, so people
-missed Short Stories.
+missed Short Stories. The film count covers the whole section: the main list plus
+its "More" and "Reels" slider films, so it always matches what the visitor can play.
 
 Each section's extra films (`secondWorkVideos`) sit in **"More" sliders**
 (`components/WorkMoreSlider.tsx`), **split by shape** so wide and vertical films
