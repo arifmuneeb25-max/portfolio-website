@@ -58,7 +58,8 @@ npm run preview   # serve the production build locally
   prints locally; if they match, the live site has your change.
 - If a visitor still sees an old version, it is their browser cache: open in a
   private tab, use "Open in Safari/Chrome" from in-app browsers (WhatsApp,
-  LinkedIn, Instagram), or hard refresh (Ctrl/Cmd + Shift + R).
+  LinkedIn, Instagram), or hard refresh (Ctrl/Cmd + Shift + R). A replaced file
+  that keeps its name (such as `hero.mp4`) can stay cached for up to 4 hours.
 
 ---
 
@@ -144,6 +145,19 @@ normally.
 `data/services.ts`), message, plus a hidden honeypot for bots. Submits to
 Web3Forms, which emails the address in `CONTACT_EMAIL`. The Web3Forms access key
 in the file is a public key by design.
+
+### Link preview and search text
+All in `index.html`, shared by every page:
+- **Link preview** (WhatsApp, LinkedIn and similar): the `og:` tags. Image is
+  `public/og-image.jpg` (1200x630, a clean frame from the hero film, subject
+  centred so a square crop still works). Title: "Muneeb Arif, Creative Director
+  and AI Filmmaker". Line: "You bring the brief. I bring the story, the
+  direction, and the finish."
+- There is no `og:url` on purpose: it would point a shared `/work` link at Home.
+- The browser tab title and the meta description (the text Google may show) use
+  the same title and line. Change them together so they stay matched.
+- WhatsApp and LinkedIn remember old previews. LinkedIn can be refreshed with its
+  Post Inspector (linkedin.com/post-inspector).
 
 ---
 
@@ -301,9 +315,9 @@ a Home `title`, a Home `category` label ("For [Brand]") and a Work `note`
 - Copy style is plain and descriptive: title "A ___ Ad", label "For [Brand]"
   (for example "A Bathrobe Product Ad" / "For NY Threads").
 - The same four films appear at the top of `/work` (section 8.4).
-- Two quilted pillow films are in the set, so their Home titles name the product
-  difference: "A Quilted Cushion Ad" (pink set, sofa cushions) and "A Quilted
-  Pillow Ad" (navy studio, bed pillow).
+- "A Quilted Cushion Ad" (pink set, sofa cushions) and "A Quilted Pillow Ad"
+  (navy studio, bed pillow) are two different products, not a repeat. Their
+  titles name the difference; keep both.
 - Vertical reels no longer go on Home; they live in Work > Commercials.
 
 ---
@@ -326,7 +340,8 @@ The cover is what people judge before pressing play, so it matters.
     75% through the film, 1280×720
   - For Shorts: `.../oar2.jpg` is the native **vertical** 1080×1920 cover. Use it
     for 9:16 tiles; the normal `maxresdefault` of a Short is a wide image with
-    blurred side bars and looks soft when cropped.
+    blurred side bars and looks soft when cropped. `oar1.jpg` and `oar3.jpg` are
+    two more vertical frames from the film, useful when `oar2` has text on it.
 - Picking rules used so far: no burned-in text or captions, no motion blur, a
   clear human moment or a premium product detail, cinematic over catalogue.
   When none of the published frames is good, export a frame from the master edit
@@ -352,7 +367,8 @@ Titles and labels are part of the work, not filler.
   steps" titles, or two "spill" titles).
 - Note: `Brand, Product, Type`, for example
   `Utopia Brands, Quilted Mattress, Amazon Sponsored Ad`. Use **Utopia Brands**
-  (not "Utopia Bedding") for all Utopia work. Spec work: `Brand, Spec Ad`.
+  (not "Utopia Bedding") for all Utopia work. The dog bed film is credited to
+  **Saypets**, the name on the product tag. Spec work: `Brand, Spec Ad`.
   Personal pieces: `Personal Concept, Short Film` (or the right type).
 
 **Home tiles**: plain and descriptive, "A Bathrobe Product Ad" / "For NY Threads".
@@ -478,10 +494,14 @@ Every Kitchen Has One, Sink Right In.
   inside black bars. A format-aware player with next/previous was proposed.
 - `/work/:slug` project pages do not exist yet (placeholder route only).
 - Covers with on-screen text, listed in section 10.
+- No `sitemap.xml` or `robots.txt`; both addresses return the home page instead.
+- The YouTube titles of The Sofa Only Sleeps One and The Old Mattress Gets to Stay
+  were "27 December 2026" when added. The player shows that title when paused, so
+  rename them on YouTube to match the site.
 
 ---
 
-## 15. Change history (pull requests)
+## 15. Change history
 
 | PR | Change |
 |---|---|
@@ -510,3 +530,12 @@ Every Kitchen Has One, Sink Right In.
 | #29 | One Work page: the See More page is replaced by a "More" slider at the end of Commercials and Short Stories; /work/more forwards to /work; section jumps re-run after fonts load |
 | #30 | "More" sliders split by shape: wide extras after the 16:9 grid, a "More reels" slider after the reels |
 | #31 | Commercials reels move into one "Reels" slider (main reels then extras) to shorten the page; `reels` setting per section |
+
+Merged straight into `main` without a pull request, 27 December 2026:
+
+| Commit | Change |
+|---|---|
+| 7666303 | The Sofa Only Sleeps One (Saypets dog bed) and The Old Mattress Gets to Stay (Utopia 7-zone mattress topper) open the Reels slider; The Sheet That Actually Fits parked |
+| c52248a | Link preview card added; "Up next" film counts include the slider films (Commercials 24, Short Stories 9) |
+| e6b4f54 | Home hero video compressed from 12 MB to 3 MB, still 1080p |
+| d427d1f | Em dashes removed from the Services copy, browser tab title and meta description |
