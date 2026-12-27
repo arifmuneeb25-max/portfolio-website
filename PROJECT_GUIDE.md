@@ -38,7 +38,9 @@ npm run preview   # serve the production build locally
 ```
 
 `npm run build` must pass before anything is merged. Running it rewrites
-`tsconfig.tsbuildinfo`; do not commit that change (`git checkout -- tsconfig.tsbuildinfo`).
+`tsconfig.tsbuildinfo`, `tsconfig.node.tsbuildinfo` and `vite.config.js`; do not
+commit those unless you changed `vite.config.ts`
+(`git checkout -- tsconfig.tsbuildinfo tsconfig.node.tsbuildinfo vite.config.js`).
 
 ---
 
@@ -66,10 +68,13 @@ npm run preview   # serve the production build locally
 ## 4. Folder map
 
 ```
-index.html                  page shell, title, meta description, Google Fonts
+index.html                  page shell, Home title and description, link preview tags, Google Fonts
+vite.config.ts              build setup; also writes one HTML file per page (section 6)
+functions/_middleware.js    redirects www to the plain address
 public/
   hero.mp4                  Home hero background video (1080p, compressed to 3 MB; the 12 MB original is in git history)
   og-image.jpg              link preview image (1200x630, a frame from hero.mp4); tags in index.html
+  sitemap.xml, robots.txt   for Google; _routes.json limits the www redirect to pages
   thumbs/                   video cover images we created (see section 10)
   assets/                   images for galleries, services, about, thumbnails
 src/
@@ -80,6 +85,7 @@ src/
     featuredWork.ts         "Selected Work" (4 films): shown on Home and at the top of Work
     services.ts             the 7 services
     about.ts                About page acts, method stages, trusted-by
+    pageMeta.json           browser tab title and description of each page
     nav.ts                  nav links (Home, Work, Services, About, Contact)
   pages/                    one file per route
     Home.tsx  Work.tsx  Services.tsx  About.tsx  Contact.tsx  ComingSoon.tsx
@@ -146,18 +152,27 @@ normally.
 Web3Forms, which emails the address in `CONTACT_EMAIL`. The Web3Forms access key
 in the file is a public key by design.
 
-### Link preview and search text
-All in `index.html`, shared by every page:
-- **Link preview** (WhatsApp, LinkedIn and similar): the `og:` tags. Image is
-  `public/og-image.jpg` (1200x630, a clean frame from the hero film, subject
-  centred so a square crop still works). Title: "Muneeb Arif, Creative Director
-  and AI Filmmaker". Line: "You bring the brief. I bring the story, the
-  direction, and the finish."
-- There is no `og:url` on purpose: it would point a shared `/work` link at Home.
-- The browser tab title and the meta description (the text Google may show) use
-  the same title and line. Change them together so they stay matched.
+### Page titles, link preview and Google
+- **Titles and descriptions:** each page has its own, in `src/data/pageMeta.json`.
+  They feed the browser tab, the Google result and the link preview text. Edit
+  them there, not in `index.html`.
+- **How it works:** the build (`vite.config.ts`) writes one HTML file per page with
+  that page's title, description and canonical address, so Google and WhatsApp
+  read them without running the site. `components/PageHead.tsx` keeps them right
+  while a visitor moves between pages. The build swaps the tags already in
+  `index.html`, so do not delete those tags.
+- **Unknown addresses** get a `404.html`.
+- **Link preview image:** the same on every page, `public/og-image.jpg` (1200x630,
+  a clean frame from the hero film, subject centred so a square crop still
+  works). There is no `og:url` on purpose; the canonical names each address.
 - WhatsApp and LinkedIn remember old previews. LinkedIn can be refreshed with its
   Post Inspector (linkedin.com/post-inspector).
+- **Google files:** `public/sitemap.xml` lists the five pages and
+  `public/robots.txt` points to it. A new page must be added to the sitemap and to
+  `pageMeta.json`.
+- **www:** `functions/_middleware.js` (a Cloudflare Pages function) redirects
+  www.muneebarifai.com to muneebarifai.com, because Google was treating the www
+  copy as the main site. `public/_routes.json` keeps static files out of it.
 
 ---
 
@@ -494,7 +509,6 @@ Every Kitchen Has One, Sink Right In.
   inside black bars. A format-aware player with next/previous was proposed.
 - `/work/:slug` project pages do not exist yet (placeholder route only).
 - Covers with on-screen text, listed in section 10.
-- No `sitemap.xml` or `robots.txt`; both addresses return the home page instead.
 - The YouTube titles of The Sofa Only Sleeps One and The Old Mattress Gets to Stay
   were "27 December 2026" when added. The player shows that title when paused, so
   rename them on YouTube to match the site.
@@ -539,3 +553,6 @@ Merged straight into `main` without a pull request, 27 December 2026:
 | c52248a | Link preview card added; "Up next" film counts include the slider films (Commercials 24, Short Stories 9) |
 | e6b4f54 | Home hero video compressed from 12 MB to 3 MB, still 1080p |
 | d427d1f | Em dashes removed from the Services copy, browser tab title and meta description |
+| b4d9518 | `sitemap.xml` and `robots.txt` added |
+| 07f03a5 | www.muneebarifai.com redirects to muneebarifai.com |
+| 351c90b | Each page gets its own title, description and canonical address |
