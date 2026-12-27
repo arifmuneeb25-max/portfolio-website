@@ -34,7 +34,7 @@ export const services: Service[] = [
     index: '02',
     title: 'Social Reels & UGC',
     brief:
-      'Short-form built for the feed — from polished multi-shot cinematic reels to authentic, UGC-style content that looks native and unscripted. On-brand either way.',
+      'Short-form built for the feed, from polished multi-shot cinematic reels to authentic, UGC-style content that looks native and unscripted. On-brand either way.',
     image: {
       src: '/assets/services/02.jpg',
       alt: 'Social reels and UGC',
@@ -54,7 +54,7 @@ export const services: Service[] = [
     index: '04',
     title: 'Performance Creative',
     brief:
-      'Direct-response ad creative that converts — multiple angles, hooks, and variations, visuals and copy moving together.',
+      'Direct-response ad creative that converts. Multiple angles, hooks, and variations, with visuals and copy moving together.',
     image: {
       src: '/assets/services/04.jpg',
       alt: 'Performance creative',
@@ -74,7 +74,7 @@ export const services: Service[] = [
     index: '06',
     title: 'Creative Direction',
     brief:
-      'Concept, strategy, and creative briefs — the thinking that turns a product into a campaign, not just a prompt.',
+      'Concept, strategy, and creative briefs. This is the thinking that turns a product into a campaign, not just a prompt.',
     image: {
       src: '/assets/services/06.jpg',
       alt: 'Creative direction',
@@ -84,7 +84,7 @@ export const services: Service[] = [
     index: '07',
     title: 'Graphic Design & Social (AI-generated)',
     brief:
-      'On-brand static design that ships fast — banners, posters, Meta ads, and Instagram post sets. Built to a system so every asset looks like it belongs to the same brand.',
+      'On-brand static design that ships fast. Banners, posters, Meta ads, and Instagram post sets, built to a system so every asset looks like it belongs to the same brand.',
     image: {
       src: '/assets/services/07.jpg',
       alt: 'Graphic design and social',
